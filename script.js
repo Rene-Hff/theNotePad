@@ -70,3 +70,4 @@ function deleteNote(indexTrashNote){
     renderAllNotes();
 }
 
+// test 
