@@ -1,0 +1,28 @@
+*{
+font-family:monospace;
+}
+body{
+background-color: rgb(27, 27, 27);
+}
+.notebox{
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+padding: 8px;
+}
+.inputbox{
+padding: 16px;
+display: flex;
+gap: 8px;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+color: whitesmoke;
+}
+#content, #archiv_content ,#trash_content{
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: center;
+padding-bottom: 24px;
+}

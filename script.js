@@ -1,0 +1,72 @@
+
+let allNotes = {
+    'notesTitles' :['Ba', 'Aufgabe'],
+    'notes' :['banana', 'lernen'],
+    'archivNotesTitles' :[],
+    'archivNotes' : [],
+    'trashNotesTitles' :[],
+    'trashNotes' : []
+}
+function moveNote(indexNote, startKey, destinationKey){
+    let note = allNotes[startKey].splice(indexNote, 1)
+        allNotes[destinationKey].push(note[0]);
+    let notesTitle = allNotes[startKey + "Titles"].splice(indexNote, 1);
+        allNotes[destinationKey + "Titles"].push(notesTitle[0]);
+    renderAllNotes();
+}
+
+function init(){
+getFromLocalStorage();
+renderAllNotes();
+}
+function renderAllNotes(){
+    renderNotes();
+    renderArchivNotes();
+    renderTrashNotes();
+}
+function renderNotes(){
+    let contentRef = document.getElementById('content');
+    contentRef.innerHTML = "";
+for (let indexNote = 0; indexNote < allNotes.notes.length; indexNote++) {
+    contentRef.innerHTML += getNoteTemplate(indexNote);
+}
+}
+
+function renderTrashNotes(){
+    let trashContentRef = document.getElementById('trash_content');
+    trashContentRef.innerHTML = "";
+for (let indexTrashNote = 0; indexTrashNote < allNotes.trashNotes.length; indexTrashNote++) {
+    trashContentRef.innerHTML += getTrashNoteTemplate(indexTrashNote);
+}
+}
+
+function renderArchivNotes(){
+    let archivContentRef = document.getElementById('archiv_content');
+    archivContentRef.innerHTML = "";
+for (let indexArchivNote = 0; indexArchivNote < allNotes.archivNotes.length; indexArchivNote++) {
+    archivContentRef.innerHTML += getArchivNoteTemplate(indexArchivNote);
+}
+}
+function addNote(){
+    let inputTitleRef = document.getElementById('note_input_title');
+    let noteInputRef = document.getElementById('note_input');
+    let titleInput = inputTitleRef.value;
+    let noteInput = noteInputRef.value;
+
+        if( titleInput == ""  || noteInput == "") {
+            return
+        }
+        allNotes.notesTitles.push(titleInput);
+        allNotes.notes.push(noteInput);
+        
+        saveToLocalStorage();
+        renderAllNotes();
+    noteInputRef.value = "";
+    inputTitleRef.value ="";
+}
+function deleteNote(indexTrashNote){
+    allNotes.trashNotes.splice(indexTrashNote, 1);
+    allNotes.trashNotesTitles.splice(indexTrashNote,1);
+    renderAllNotes();
+}
+

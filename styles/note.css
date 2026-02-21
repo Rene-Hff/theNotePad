@@ -1,0 +1,31 @@
+.note{
+height: 150px;
+width: 150px;
+background-color: rgb(95, 95, 95);
+color: whitesmoke;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: space-between;
+padding: 8px;
+border-radius: 8px;
+border: 2px solid whitesmoke;
+margin: 2px;
+}
+h1,h2{
+display: flex;
+justify-content: center;
+color: whitesmoke;
+padding-bottom: 8px;
+padding-top: 8px;
+}
+.note > h3, .note > p {
+display: flex;
+justify-content: center;
+width: 100%;
+}
+.note > div{
+display: flex;
+justify-content: space-between;
+width: 100%;
+}
